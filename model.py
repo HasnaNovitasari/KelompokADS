@@ -31,7 +31,7 @@ with c1:
     f = go.Figure()
     for mdl, c in [("Regresi Logistik", ui.BLUE), ("KNN (k=5)", ui.GREY)]:
         f.add_bar(x=[l for _, l in mets], y=[fm.loc[mdl, k] for k, _ in mets], name=mdl, marker_color=c, text=[ui.c3(fm.loc[mdl, k]) for k, _ in mets], textposition="outside")
-    f.add_shape(type="line", x0=-0.45, x1=0.45, y0=M["pos_rate"], y1=M["pos_rate"], line=dict(color=ui.RED, dash="dash", width=2))
+    f.add_hline(y=M["pos_rate"], line=dict(color=ui.RED, dash="dash", width=2))
     f.add_annotation(x=0, y=1.0, text="garis merah: tebak “selalu puas” = 0,791", showarrow=False, xanchor="left", xshift=-40, font=dict(color=ui.RED, size=11))
     f.update_layout(title="Rata-rata 5 fold", barmode="group", yaxis=dict(range=[0, 1.05]), xaxis=dict(tickangle=0), bargap=0.25)
     ui.show(f, 380)
