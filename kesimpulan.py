@@ -24,7 +24,7 @@ for tab, lv in zip(tabs, ["kuat", "lemah", "tidak"]):
             with c1:
                 ui.bukti(k, b, a, "")
             with c2:
-                st.page_link(f"views/{pg}.py", label="Lihat bukti", icon=":material/arrow_forward:")
+                st.page_link(f"{pg}.py", label="Lihat bukti", icon=":material/arrow_forward:")
 ui.intinya("Yang paling ramai belum tentu yang paling memuaskan, dan kepuasan paling banyak berkaitan dengan <b>objeknya</b>.")
 ui.card("Keterbatasan", ["Ulasan bukan jumlah kunjungan; angka menggambarkan pengguna TripAdvisor yang menulis ulasan.",
                          "Data timpang (Bali 87,5% ulasan, Malang 827) dan sekitar 99% berasal dari sebelum 2020.",
