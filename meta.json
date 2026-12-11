@@ -1,0 +1,33 @@
+{
+  "median_pop": 354.5,
+  "median_rating": 4.116812668463612,
+  "n_user": 33530,
+  "user_multi_dest": {
+    "Bali": 7414,
+    "Malang": 98,
+    "Yogyakarta": 0
+  },
+  "n_geo_unknown": 28,
+  "malang_rule_count_range": [
+    2,
+    16
+  ],
+  "seg_skipped": {
+    "Business": 76
+  },
+  "knn_k_scores": {
+    "5": 0.5268498156978377,
+    "15": 0.5253194387145672,
+    "31": 0.513571514170845,
+    "51": 0.5165075029878381
+  },
+  "knn_k_best": 5,
+  "baseline": {
+    "Destination": "Bali",
+    "VisitMode": "Couples",
+    "Origin": "Internasional",
+    "AttractionType": "Nature & Wildlife Areas",
+    "VisitQuarter": "Q3"
+  },
+  "pos_rate": 0.791233132823931
+}
