@@ -22,8 +22,8 @@ for g in ui.GRP:
                   hovertemplate="<b>%{customdata[0]}</b> (%{customdata[1]})<br>%{x:,} ulasan · rating %{y:.2f}<br>%{customdata[2]:,} pengguna unik<extra></extra>")
 f.add_vline(x=mp, line=dict(color="#7A8AA3", dash="dot"))
 f.add_hline(y=mr, line=dict(color="#7A8AA3", dash="dot"))
-for x_, y_, t_, c_, xa in [(20, 4.9, "SEDIKIT DIULAS, MEMUASKAN", ui.TEAL, "left"), (24000, 4.9, "RAMAI & MEMUASKAN", ui.BLUE, "right"),
-                           (20, 3.3, "SEDIKIT DIULAS, KURANG MEMUASKAN", "#8A96A8", "left"), (24000, 3.3, "RAMAI TAPI KURANG MEMUASKAN", "#B07F00", "right")]:
+for x_, y_, t_, c_, xa in [(20, 4.9, "Hidden Gems", ui.TEAL, "left"), (24000, 4.9, "Star Attraction", ui.BLUE, "right"),
+                           (20, 3.3, "Lower Priority", "#8A96A8", "left"), (24000, 3.3, "Needs Improvement", "#B07F00", "right")]:
     f.add_annotation(x=np.log10(x_), y=y_, text=f"<b>{t_}</b>", showarrow=False, xanchor=xa, font=dict(size=10.5, color=c_))
 f.update_layout(title="30 objek wisata · garis titik = median (354,5 ulasan; rating 4,12) · ukuran = pengguna unik",
                 xaxis=dict(type="log", title="Jumlah ulasan (skala log)", range=[np.log10(17), np.log10(26000)],
