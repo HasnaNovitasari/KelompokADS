@@ -15,7 +15,7 @@ import plotly.io as pio
 import streamlit as st
 
 BASE = Path(__file__).parent
-R1, R2 = BASE / "results", BASE / "results2"
+R1, R2 = BASE, BASE 
 
 NAVY, BLUE, SKY, SKY2, GOLD, GREY, RED, TEAL = "#12306A", "#1A5C9E", "#7DBBE8", "#C3DDF2", "#E9B21C", "#B5BFCC", "#D9603B", "#5DADE2"
 WC = {"Bali": BLUE, "Malang": GOLD, "Yogyakarta": TEAL}
@@ -97,7 +97,7 @@ def extra():
 
 @lru_cache(maxsize=8)
 def img64(name: str) -> str:
-    return "data:image/jpeg;base64," + base64.b64encode((BASE / "assets" / name).read_bytes()).decode()
+    return "data:image/jpeg;base64," + base64.b64encode((BASE / name).read_bytes()).decode()
 
 
 # ------------------------------------------------------------------ Plotly
