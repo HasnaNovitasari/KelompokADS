@@ -45,10 +45,10 @@ st.caption("Di bawah setiap label ada tombol **Detail statistik** untuk yang ing
 
 st.subheader("Mau mulai dari mana?")
 x1, x2, x3, x4 = st.columns(4)
-for col, (pth, t, d) in zip([x1, x2, x3, x4], [("views/objek.py", "Ramai vs Memuaskan", "Objek mana yang ramai tapi mengecewakan, dan mana permata tersembunyinya."),
-                                                ("views/asal.py", "Asal Wisatawan", "Siapa datang ke mana: Malang domestik, Bali Australia, Jogja Amerika–Eropa."),
-                                                ("views/liburan.py", "Rencanakan Liburanmu", "Pilih destinasi dan gaya perjalanan, dapatkan rekomendasi berbasis data."),
-                                                ("views/kesimpulan.py", "Terbukti atau Nggak?", "Ringkasan semua temuan: mana yang terbukti, mana yang tidak.")]):
+for col, (pth, t, d) in zip([x1, x2, x3, x4], [("objek.py", "Ramai vs Memuaskan", "Objek mana yang ramai tapi mengecewakan, dan mana permata tersembunyinya."),
+                                                ("asal.py", "Asal Wisatawan", "Siapa datang ke mana: Malang domestik, Bali Australia, Jogja Amerika–Eropa."),
+                                                ("liburan.py", "Rencanakan Liburanmu", "Pilih destinasi dan gaya perjalanan, dapatkan rekomendasi berbasis data."),
+                                                ("kesimpulan.py", "Terbukti atau Nggak?", "Ringkasan semua temuan: mana yang terbukti, mana yang tidak.")]):
     with col:
         st.markdown(f'<div class="card" style="height:auto"><h4>{t}</h4><div style="font-size:13.5px;color:#4A5F80">{d}</div></div>', unsafe_allow_html=True)
         st.page_link(pth, label="Buka halaman", icon=":material/arrow_forward:")
