@@ -13,9 +13,18 @@ og = (pd.crosstab(u.Destination, u.Origin, normalize="index") * 100).reindex(ui.
 cols = st.columns(3)
 for col, w in zip(cols, ui.W):
     dom = og.loc[w, "Domestik"]
-    col.markdown(f'<div class="dest"><div class="img" style="background-image:url({ui.img64(ui.PHOTO[w])})"><span>{w}</span></div>'
-                 f'<div class="b"><div style="font-size:30px;font-weight:800;color:{ui.NAVY}">{ui.c1(dom)}%</div>wisatawan domestik · '
-                 f'{ui.c1(100 - dom - og.loc[w].get("Tidak Diketahui", 0))}% internasional</div></div>', unsafe_allow_html=True)
+    intl = 100 - dom - og.loc[w].get("Tidak Diketahui", 0)
+    if dom >= intl:
+        utama, lbl_utama, sub = ui.c1(dom), "wisatawan domestik", f"{ui.c1(intl)}% internasional"
+    else:
+        utama, lbl_utama, sub = ui.c1(intl), "wisatawan internasional", f"{ui.c1(dom)}% domestik"
+    col.markdown(
+        f'<div class="dest"><div class="img" style="background-image:url({ui.img64(ui.PHOTO[w])})"><span>{w}</span></div>'
+        f'<div class="b"><div style="font-size:30px;font-weight:800;color:{ui.NAVY}">{utama}%</div>{lbl_utama} · '
+        f'{sub}</div></div>',
+        unsafe_allow_html=True,
+    )
+
 st.write("")
 order = ["Indonesia", "Asia (non-Indonesia)", "Europe", "America", "Australia & Oceania", "Africa"]
 nm = {"Indonesia": "Indonesia", "Asia (non-Indonesia)": "Asia lain", "Europe": "Eropa", "America": "Amerika", "Australia & Oceania": "Australia & Oseania", "Africa": "Afrika"}
